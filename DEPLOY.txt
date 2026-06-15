@@ -1,0 +1,38 @@
+ALI VOLLMER GROUP — TRANSACTION CENTER
+Setup Instructions
+===============================================
+
+1. CREATE GITHUB REPO
+   - Go to github.com → New repository
+   - Name: ali-vollmer-tc (or similar)
+   - Private
+   - Upload all these files maintaining the folder structure
+
+2. CREATE SUPABASE PROJECT
+   - Go to supabase.com → New project
+   - Name: ali-vollmer-tc
+   - Run the contents of supabase-schema.sql in the SQL Editor
+   - Go to Settings → API → copy:
+     * Project URL → REACT_APP_SUPABASE_URL
+     * anon/public key → REACT_APP_SUPABASE_ANON_KEY
+
+3. DEPLOY TO VERCEL
+   - Go to vercel.com → New Project → Import from GitHub
+   - Add Environment Variables:
+     * REACT_APP_SUPABASE_URL = (from Supabase)
+     * REACT_APP_SUPABASE_ANON_KEY = (from Supabase)
+   - Deploy
+
+4. SET UP USERS IN SUPABASE
+   - Go to Supabase → Authentication → Users → Invite User
+   - Invite Ali's team email(s) — they set their own password
+   - Invite your TC emails (gbaker@ and mvazquez@) — these get back office access automatically
+
+5. TC ACCESS
+   - Edit src/App.js line: const TC_EMAILS = [...]
+   - Add your TC email addresses there
+   - Those emails see the full back office; all others see the agent view
+
+ROLES:
+- Ali's team → logs in → sees deals + submit forms (Listing, Offer, Buyer Rep)
+- TC (Ginny/Maggie) → logs in → sees all deals, can update status, add notes, view all form data
